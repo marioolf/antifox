@@ -1,41 +1,41 @@
-# 更新日志 · Changelog
+# Registro de cambios
 
-本项目的版本更新摘要。格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本遵循 [SemVer](https://semver.org/)。
+Resumen de las versiones de este proyecto. El formato sigue [Keep a Changelog](https://keepachangelog.com/), y el versionado sigue [SemVer](https://semver.org/).
 
 ## v2.2.0
 
-- **界面多语言扩展**：新增日语（日本語）与韩语（한국어），界面语言增至 5 种（简体中文 / 繁體中文 / English / 日本語 / 한국어），按需加载、随选随切。
-- **多语言 README**：提供中 / 英 / 日 / 韩 四版文档。
-- **修复**：弹层内展开下拉后点击空白会误关 Dialog/Sheet；Docker 默认数据库镜像补齐向量扩展，知识库语义检索开箱即用。
+- **Ampliación del idioma de la interfaz**: se añaden japonés (日本語) y coreano (한국어), llegando a 5 idiomas de interfaz (chino simplificado / chino tradicional / English / 日本語 / 한국어), con carga bajo demanda y cambio instantáneo.
+- **README multilingüe**: documentación disponible en chino / inglés / japonés / coreano.
+- **Correcciones**: al desplegar un selector dentro de una capa emergente, hacer clic en un espacio en blanco ya no cierra el Dialog/Sheet por error; la imagen Docker de base de datos por defecto incluye ahora la extensión vectorial, por lo que la búsqueda semántica de la base de conocimiento funciona de inmediato.
 
 ## v2.1.0
 
-- **项目知识**：新建任务可上传授权书 / 测试范围 / 评分规则 / 已获取凭据等文档，自动纳入本次测试上下文，可选进任务知识库语义检索（支持 md/txt/csv/json/yaml/docx/pdf）。
-- **安全加固**：鉴权 / 限流 / 凭据处理加固，admin 首次登录强制改密。
-- **多架构镜像**：发布产物支持 linux/amd64 + arm64。
-- 若干 LLM 网关兼容性与稳定性改进。
+- **Conocimiento del proyecto**: al crear una tarea se pueden subir documentos como carta de autorización / alcance de la prueba / reglas de puntuación / credenciales ya obtenidas, que se incorporan automáticamente al contexto de la prueba y, opcionalmente, a la búsqueda semántica de la base de conocimiento de la tarea (admite md/txt/csv/json/yaml/docx/pdf).
+- **Refuerzo de seguridad**: refuerzo de autenticación / limitación de tasa / gestión de credenciales; cambio de contraseña obligatorio en el primer inicio de sesión del admin.
+- **Imágenes multiarquitectura**: los artefactos publicados admiten linux/amd64 + arm64.
+- Varias mejoras de compatibilidad y estabilidad con gateways de LLM.
 
 ## v2.0.3
 
-- **LLM 自定义会话头**：每个 LLM 配置可设一个 HTTP 头，头值自动为当前会话 session id —— 适配 opencode 等按 session 做提示缓存 / 粘性路由的网关。
-- **全局出口代理**：所有 Agent 的目标流量可经一个出口代理（http/https/socks5）出网，隐藏源 IP / 走跳板；带「测试可用性」（经代理回显出口 IP）。
-- **按任务选出口**：新建任务时可选该任务走全局代理还是直连。
-- **确认即富化**：人工确认漏洞后自动富化成结构化数据，确认即可交付。
-- **报告管理**：新建报告默认只列已确认漏洞（显示状态 / CVSS）；正文复用已富化数据。
-- **证据图注自动填充**：证据截图图注按复现步骤文案自动生成，可编辑。
-- **漏洞详情打磨**：状态下拉、分区标题、一键复制。
-- **流量任务筛选修复**：按任务筛选叠加任务活动时间窗，同一目标多次测试不再串流量。
-- 系统配置页改为双列自适应布局。
+- **Cabecera de sesión personalizada para LLM**: cada configuración de LLM puede definir una cabecera HTTP cuyo valor es automáticamente el id de la sesión actual —— para adaptarse a gateways como opencode que hacen caché de prompts / enrutamiento fijo por sesión.
+- **Proxy de salida global**: el tráfico de todos los Agents hacia el objetivo puede salir a través de un proxy de salida (http/https/socks5), para ocultar la IP de origen / usar un salto intermedio; incluye "probar disponibilidad" (muestra la IP de salida a través del proxy).
+- **Selección de salida por tarea**: al crear una tarea se puede elegir si usa el proxy global o la conexión directa.
+- **Confirmar enriquece automáticamente**: al confirmar manualmente una vulnerabilidad, se enriquece automáticamente a datos estructurados, lista para entregar.
+- **Gestión de informes**: los informes nuevos listan por defecto solo las vulnerabilidades confirmadas (mostrando estado / CVSS); el cuerpo reutiliza los datos ya enriquecidos.
+- **Autocompletado de leyendas de evidencia**: las leyendas de las capturas de evidencia se generan automáticamente a partir del texto del paso de reproducción, y son editables.
+- **Mejoras en el detalle de hallazgos**: desplegable de estado, títulos de sección, copiar con un clic.
+- **Corrección del filtro de tareas en tráfico**: el filtro por tarea ahora superpone también la ventana de actividad de la tarea, evitando que se mezcle el tráfico de varias pruebas sobre el mismo objetivo.
+- La página de configuración del sistema pasa a un diseño adaptable de dos columnas.
 
 ## v2.0.2
 
-- **一键更新**：从系统配置页检查并安装 GitHub 新版本（SHA256 校验 / 原子换装 / 失败自动回滚），数据不受影响。
-- 发布产物内附 `start.sh` 守护脚本与 systemd 模板。
+- **Actualización en un clic**: comprueba e instala nuevas versiones de GitHub desde la página de configuración del sistema (verificación SHA256 / sustitución atómica / rollback automático en caso de fallo), sin afectar a los datos.
+- Los artefactos publicados incluyen el script de supervisión `start.sh` y una plantilla de systemd.
 
 ## v2.0.1
 
-- 复现步骤落库时自动关联真实流量包。
+- Los pasos de reproducción se vinculan automáticamente a paquetes de tráfico reales al guardarse.
 
 ## v2.0.0
 
-- 证据驱动交付：复现过程就地落库、发现页按利用链分步、每步关联真实流量包；人工级三语报告。
+- Entrega basada en evidencia: el proceso de reproducción se guarda en el momento, la página de hallazgos presenta la cadena de explotación paso a paso, cada paso se vincula a un paquete de tráfico real; informes en tres idiomas de calidad profesional.
