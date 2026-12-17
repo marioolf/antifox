@@ -1,6 +1,6 @@
 # Contributing to AntiFox
 
-[中文](#中文) | [English](#english)
+[中文](#中文) | [English](#english) | [Español](#español)
 
 ---
 
@@ -93,3 +93,49 @@ The database schema is created/migrated idempotently on each start — edit `db/
 ### License
 
 This project is licensed under **AGPL-3.0**. By contributing, you agree that your contributions are licensed under the same terms.
+
+---
+
+## Español
+
+Se agradecen las contribuciones de código, documentación, traducciones e informes de problemas.
+
+### Compilar desde el código fuente
+
+Requisitos: Go 1.24+, Node.js 20+, PostgreSQL, Python 3 (para el renderizado de informes, necesita `python-docx`).
+
+```bash
+# 1. Exportación estática del frontend → embebido
+cd web && NEXT_EXPORT=1 npx next build && cd ..
+rm -rf server/webui/dist && mkdir -p server/webui/dist && cp -r web/out/. server/webui/dist/
+
+# 2. Skills integradas → embebido (se excluye report-generation, que genera Go)
+rm -rf server/skillsdist && mkdir -p server/skillsdist && cp -r skills/. server/skillsdist/ && rm -rf server/skillsdist/report-generation
+
+# 3. Compilar el binario único (frontend + skills embebidos)
+CGO_ENABLED=0 go build -tags embedui -o antifox ./cmd/antifox
+
+# 4. Ejecutar (la conexión a la base de datos va por variable de entorno; usa un dataDir persistente)
+export ANTIFOX_PG_DSN="postgres://antifox:antifox@localhost:5432/antifox?sslmode=disable"
+./antifox -addr :8787 -data ~/antifox-data
+```
+
+Abre http://localhost:8787 ; en el primer acceso ve a `/setup` para establecer la contraseña de administrador.
+
+El esquema de la base de datos se crea/migra de forma idempotente en cada arranque — edita `db/schema.sql` y reinicia.
+
+### Convenciones de desarrollo
+
+- Tras cambios en el frontend, vuelve a ejecutar los pasos de compilación de arriba (exportación estática → embebido → recompilar el binario).
+- Tras cambios en i18n, ejecuta `scripts/check-i18n-keys.mjs` para cotejar las claves de los idiomas.
+- Mantén los mensajes de commit concisos y explica claramente el motivo del cambio.
+
+### Flujo de contribución
+
+1. Haz un fork de este repositorio y crea una rama a partir de `main`.
+2. Envía tus cambios, manteniendo la compilación en verde (`go build ./...`).
+3. Abre una Pull Request describiendo el motivo y el alcance.
+
+### Licencia
+
+Este proyecto está licenciado bajo **AGPL-3.0**. Al contribuir, aceptas que tus contribuciones se licencian bajo los mismos términos.

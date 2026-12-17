@@ -1,11 +1,12 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
-import zhCN from "./locales/zh-CN.json";
+import esES from "./locales/es-ES.json";
 
 // 支持的语言。label 用各自母语名（永不翻译），供语言切换器展示。
 // 新增一种语言 = 这里加一项 + 加一个 loader（见下）+ 一份 locale JSON，无需改任何页面。
 export const LANGS = [
+  { code: "es-ES", label: "Español" },
   { code: "zh-CN", label: "简体中文" },
   { code: "zh-TW", label: "繁體中文" },
   { code: "en-US", label: "English" },
@@ -15,17 +16,18 @@ export const LANGS = [
 
 export type LangCode = (typeof LANGS)[number]["code"];
 
-export const DEFAULT_LANG: LangCode = "zh-CN";
+export const DEFAULT_LANG: LangCode = "es-ES";
 export const LANG_STORAGE_KEY = "antifox-lang";
 
 export function isLangCode(v: string | null | undefined): v is LangCode {
   return !!v && LANGS.some((l) => l.code === v);
 }
 
-// 默认语言（zh-CN）随主包静态加载——首帧预渲染一致、无闪烁、无 Suspense。
+// 默认语言（es-ES）随主包静态加载——首帧预渲染一致、无闪烁、无 Suspense。
 // 其余语言按需 import()：webpack 切成独立 chunk，用户切到该语言时才拉取，
 // 故语言数量增长【不会】撑大所有用户的首屏包。
 const loaders: Partial<Record<LangCode, () => Promise<{ default: Record<string, unknown> }>>> = {
+  "zh-CN": () => import("./locales/zh-CN.json"),
   "zh-TW": () => import("./locales/zh-TW.json"),
   "en-US": () => import("./locales/en-US.json"),
   "ja-JP": () => import("./locales/ja-JP.json"),
@@ -49,7 +51,7 @@ export async function ensureLang(code: LangCode): Promise<void> {
 if (!i18n.isInitialized) {
   void i18n.use(initReactI18next).init({
     resources: {
-      "zh-CN": { translation: zhCN },
+      "es-ES": { translation: esES },
     },
     lng: DEFAULT_LANG,
     fallbackLng: DEFAULT_LANG,
