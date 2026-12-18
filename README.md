@@ -2,11 +2,11 @@
 
 # 🦊 AntiFox
 
-**AI 自主渗透测试平台**
+**Plataforma de pruebas de penetración autónomas con IA**
 
-从侦察到报告交付，多智能体自主完成 · 全程可视化 · 可介入 · 可交付
+Desde el reconocimiento hasta la entrega del informe, completado de forma autónoma por múltiples agentes · Totalmente visualizable · Intervenible · Entregable
 
-中文 | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md)
+Español | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [中文](README.zh.md)
 
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/AntiFox-AI/antifox?color=success)](https://github.com/AntiFox-AI/antifox/releases/latest)
@@ -19,135 +19,135 @@
 
 ---
 
-## 简介
+## Introducción
 
-AntiFox 是一套 AI 自主渗透测试平台：给定授权目标，由规划器 / 工作者 / 主控多智能体围绕**双图架构**（全局资产图 + 每任务探索图）自主完成 侦察 → 攻击面发现 → 利用验证 → 漏洞记录 → **报告交付**，全程可视化、可介入、可交付。
+AntiFox es una plataforma de pruebas de penetración autónomas con IA: dado un objetivo autorizado, un conjunto de agentes (planificador / workers / agente principal) completa de forma autónoma, en torno a una **arquitectura de doble grafo** (grafo global de activos + grafo de exploración por tarea), el ciclo reconocimiento → descubrimiento de superficie de ataque → verificación de explotación → registro de hallazgos → **entrega del informe**, todo ello totalmente visualizable, intervenible y entregable.
 
-与多数"擅长发现、止于发现"的自动化渗透工具不同，AntiFox 把重心放在**交付**——让 AI 挖到的漏洞，变成工程师看得懂、能复现、带证据、可直接交付客户的报告。
+A diferencia de la mayoría de herramientas de automatización de pentesting que "son buenas descubriendo pero se quedan ahí", AntiFox pone el foco en la **entrega**: convertir las vulnerabilidades que encuentra la IA en informes que un ingeniero pueda entender, reproducir, con evidencia, y entregar directamente al cliente.
 
-## ✨ v2.0 新特性：证据驱动的交付
+## ✨ Novedades de v2.0: entrega basada en evidencia
 
-v2.0 聚焦一件事——**把"挖得到"做成"交得出"**。agent 在挖洞的同时就把复现过程与证据固定下来，工程师的工作也随之从"从零整理报告"转变为"验证确认"。
-
-<div align="center">
-<img src="screenshots/demo.gif" alt="AntiFox 演示" width="880" />
-</div>
-
-**① 复现过程就地落库。** agent 执行利用的同时，将每一步的请求、响应、预期结果与验证结论结构化记录入库，而非事后重构，从根本上杜绝复现步骤"拼不全、靠编造"。
-
-**② 发现页按利用链分步呈现。** 漏洞不再是"一条命令加一句结论"，而是从入口点、前置条件到逐步利用的完整链条，每一步以自然语言说明配一个真实请求，工程师打开即可理解漏洞的来源与利用路径。
+v2.0 se centra en una sola cosa: **convertir "lo encontrado" en "lo entregable"**. El agente fija el proceso de reproducción y la evidencia en el mismo momento en que explota la vulnerabilidad, en lugar de reconstruirlo después, de modo que el trabajo del ingeniero pasa de "armar el informe desde cero" a "verificar y confirmar".
 
 <div align="center">
-<img src="screenshots/finding-steps.png" alt="利用链分步呈现" width="860" />
+<img src="screenshots/demo.gif" alt="Demo de AntiFox" width="880" />
 </div>
 
-**③ 每一步自动关联真实流量包。** agent 作业期间发出的全部请求经 MITM 录制完整落库；在记录漏洞的同时，系统按时间窗口与步骤顺序，将每一步精确关联到其对应的真实数据包。点击即可查看原始请求与响应报文，带语法高亮、正文检索与命中计数，无需再回到代理工具重新构造、重新复测。
+**① El proceso de reproducción se guarda en el momento.** Mientras el agente ejecuta la explotación, registra de forma estructurada en la base de datos cada solicitud, respuesta, resultado esperado y conclusión de verificación, en lugar de reconstruirlo después — eliminando de raíz los pasos de reproducción "incompletos o inventados".
+
+**② La página de hallazgos presenta la cadena de explotación paso a paso.** Una vulnerabilidad ya no es "un comando más una conclusión", sino la cadena completa desde el punto de entrada y los prerrequisitos hasta la explotación paso a paso, cada paso con una explicación en lenguaje natural junto a una solicitud real — el ingeniero entiende el origen y la ruta de explotación en cuanto lo abre.
 
 <div align="center">
-<img src="screenshots/traffic-packet.png" alt="每步关联真实流量包" width="860" />
+<img src="screenshots/finding-steps.png" alt="Cadena de explotación paso a paso" width="860" />
 </div>
 
-**④ 证据即报文。** 对敏感信息泄露这类漏洞，流量报文本身就是证据，不必再事后截图拼凑。
+**③ Cada paso se vincula automáticamente a un paquete de tráfico real.** Todas las solicitudes emitidas durante el trabajo del agente se graban íntegramente vía MITM; al registrar la vulnerabilidad, el sistema vincula con precisión cada paso a su paquete de datos real correspondiente, por ventana temporal y orden de pasos. Con un clic se puede ver la solicitud y respuesta originales, con resaltado de sintaxis, búsqueda en el cuerpo y conteo de coincidencias — sin tener que volver a la herramienta de proxy a reconstruir y reprobar.
 
 <div align="center">
-<img src="screenshots/env-leak.png" alt="流量报文即证据" width="860" />
+<img src="screenshots/traffic-packet.png" alt="Cada paso vinculado a tráfico real" width="860" />
 </div>
 
-**⑤ 人工级三语报告。** AI 叙述 + python-docx 排版成交付级 `.docx`（封面 / 目录 / 页码 / 每漏洞属性表与结构化复现），支持简体 / 繁体 / 英文整份报告。
+**④ La evidencia es el propio paquete.** Para vulnerabilidades como la fuga de información sensible, el paquete de tráfico en sí mismo ya es la evidencia, sin necesidad de recomponerla después a partir de capturas de pantalla.
 
-> 以上界面数据均为本地靶场的合成演示数据。
+<div align="center">
+<img src="screenshots/env-leak.png" alt="El paquete de tráfico como evidencia" width="860" />
+</div>
 
-## 快速开始
+**⑤ Informes en tres idiomas, de calidad profesional.** Narrativa generada por IA + maquetación con python-docx en un `.docx` listo para entregar (portada / índice / numeración de página / tabla de atributos y reproducción estructurada por cada vulnerabilidad), con el informe completo disponible en chino simplificado / tradicional / inglés.
 
-依赖 **PostgreSQL**；探索需配置 **LLM**（`ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`，也可在 UI 的「LLM 配置」页填）。生成 `.docx` 报告需 `python3` + `python-docx`（Docker 镜像已内置）。
+> Los datos de interfaz mostrados arriba son datos de demostración sintéticos de un entorno de pruebas local.
 
-### 方式一：Docker 一键部署（推荐）
+## Inicio rápido
+
+Requiere **PostgreSQL**; la exploración necesita configurar un **LLM** (`ANTHROPIC_API_KEY` u `OPENAI_API_KEY`, también se puede configurar en la página "Configuración de LLM" de la interfaz). Generar informes `.docx` requiere `python3` + `python-docx` (ya incluido en la imagen Docker).
+
+### Opción 1: despliegue con Docker en un paso (recomendado)
 
 ```bash
 curl -O https://raw.githubusercontent.com/AntiFox-AI/antifox/main/docker-compose.yml
 curl -O https://raw.githubusercontent.com/AntiFox-AI/antifox/main/.env.example
-cp .env.example .env          # 设 POSTGRES_PASSWORD
-docker compose up -d          # 自动拉镜像 + PostgreSQL 并启动
+cp .env.example .env          # define POSTGRES_PASSWORD
+docker compose up -d          # descarga las imágenes + PostgreSQL e inicia todo automáticamente
 ```
 
-打开 **http://localhost:8787**，首次进入 `/setup` 设置管理员密码。
+Abre **http://localhost:8787**; en el primer acceso ve a `/setup` para establecer la contraseña de administrador.
 
-### 方式二：下载预编译二进制
+### Opción 2: descargar el binario precompilado
 
-到 [Releases](https://github.com/AntiFox-AI/antifox/releases/latest) 下载对应平台 zip（Linux amd64/arm64 · macOS amd64/arm64 · Windows amd64），解压后：
+Descarga el zip correspondiente a tu plataforma desde [Releases](https://github.com/AntiFox-AI/antifox/releases/latest) (Linux amd64/arm64 · macOS amd64/arm64 · Windows amd64), y tras descomprimir:
 
 ```bash
-cp config.example.json config.json    # 填好 database 连接
-./antifox                             # Windows 为 antifox.exe
+cp config.example.json config.json    # rellena la conexión a la base de datos
+./antifox                             # en Windows es antifox.exe
 ```
 
-打开 **http://localhost:8787**。
+Abre **http://localhost:8787**.
 
-### 方式三：从源码构建
+### Opción 3: compilar desde el código fuente
 
-本项目**完整源码开放**（AGPL-3.0）。前置 Go 1.24+ / Node 20+ / PostgreSQL / Python 3（报告渲染）：
+Este proyecto tiene el **código fuente completamente abierto** (AGPL-3.0). Requiere Go 1.24+ / Node 20+ / PostgreSQL / Python 3 (para el renderizado de informes):
 
 ```bash
-cd web && NEXT_EXPORT=1 npx next build && cd ..           # 前端静态导出
-mkdir -p server/webui/dist && cp -r web/out/. server/webui/dist/   # 内嵌前端（dist 是构建产物，git 不跟踪，需先建目录）
+cd web && NEXT_EXPORT=1 npx next build && cd ..           # exportación estática del frontend
+mkdir -p server/webui/dist && cp -r web/out/. server/webui/dist/   # embebe el frontend (dist es un artefacto de compilación, no está en git; crea el directorio primero)
 CGO_ENABLED=0 go build -tags embedui -o antifox ./cmd/antifox
 ./antifox
 ```
 
-完整步骤（含 skill 内嵌、开发热更新）见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+Los pasos completos (incluyendo el embebido de skills y el hot-reload en desarrollo) están en [CONTRIBUTING.md](CONTRIBUTING.md).
 
-> **一键更新**：裸机/源码部署用 `./start.sh` 启动，或用 systemd（见 [`deploy/antifox.service`](deploy/antifox.service)，设 `RestartForceExitStatus=75`），即可在「系统配置」页检查并安装新版本（SHA256 校验 / 原子换装 / 失败回滚，数据不受影响）；Docker 部署用 `docker compose pull`。
+> **Actualización en un clic**: en despliegues bare-metal / desde código fuente, inicia con `./start.sh`, o usa systemd (ver [`deploy/antifox.service`](deploy/antifox.service), configurando `RestartForceExitStatus=75`); así podrás comprobar e instalar nuevas versiones desde la página "Configuración del sistema" (verificación SHA256 / sustitución atómica / rollback automático en caso de fallo, sin afectar a tus datos). En despliegues Docker, usa `docker compose pull`.
 
-## 更多界面
+## Más capturas de pantalla
 
-| 仪表盘 | 任务 |
+| Panel | Tareas |
 | :---: | :---: |
-| ![仪表盘](screenshots/dashboard.png) | ![任务](screenshots/tasks.png) |
+| ![Panel](screenshots/dashboard.png) | ![Tareas](screenshots/tasks.png) |
 
-## 源起
+## Origen
 
-AntiFox 自开源项目 ARTEX（作者 [@Autumn-27](https://github.com/Autumn-27)）的 **v0.1.1 起二次开发**，此后持续跟进上游演进，期间与上游相互交流借鉴。在此坦诚致谢原作者的奠基性工作。
+AntiFox nace como un **desarrollo derivado a partir de la v0.1.1** del proyecto de código abierto ARTEX (autor [@Autumn-27](https://github.com/Autumn-27)), y desde entonces sigue de cerca la evolución del proyecto original, con intercambio e inspiración mutua. Agradecemos sinceramente aquí el trabajo fundacional del autor original.
 
-需要说明的是，"自动发现"与"报告交付"本是两类目标：ARTEX 把发现做得很强，而交付更贴近具体项目、因客户而异。AntiFox 正是在其优秀底座之上，把工程重心补在了"交付"这一环。
+Cabe aclarar que el "descubrimiento automático" y la "entrega del informe" son en realidad dos objetivos distintos: ARTEX hace muy bien el descubrimiento, mientras que la entrega depende mucho del proyecto concreto y varía según el cliente. AntiFox, apoyándose en esa excelente base, ha puesto el esfuerzo de ingeniería precisamente en completar ese eslabón de la "entrega".
 
-## 相对 ARTEX 的改进
+## Mejoras respecto a ARTEX
 
-在继承其优秀底座（探索图引擎、MITM 流量录制、规则化 HITL 拦截、多智能体编排）的基础上，AntiFox 主要增强：
+Heredando su excelente base (motor de grafo de exploración, grabación de tráfico MITM, intercepción HITL basada en reglas, orquestación multiagente), AntiFox añade principalmente:
 
-| 方面 | 说明 |
+| Aspecto | Descripción |
 | --- | --- |
-| **证据驱动的交付** | 复现过程就地落库、发现页按利用链分步、每步自动关联真实流量包（语法高亮 / 正文检索 / 命中计数） |
-| **人工级报告** | AI 叙述 + python-docx 排版成交付级 .docx（封面 / 目录 / 页码 / 每漏洞属性表），支持简 / 繁 / 英整份 |
-| 报告管理 | 组织级设置、命名模版（出具方 / logo / 人员 / CVSS）、按任务生成、勾选收录漏洞子集 |
-| 漏洞管理深化 | AI 富化成结构化数据（CVSS / 影响 / 修复 / 结构化复现）、四级严重度、批量富化、会话漏洞补录 |
-| 三语国际化 | 全站简体 / 繁体 / 英文 |
-| 多用户权限（RBAC） | 可视化权限矩阵自定义角色、系统角色、资源级范围、登录审计 |
-| 知识库检索增强 | 全局 + 任务双层 pgvector RAG，为 Agent 提供领域知识 |
-| 一键更新 | 系统配置页从 GitHub Release 检查并安装新版本（SHA256 校验 / 原子换装 / 失败自动回滚），升级不影响数据 |
+| **Entrega basada en evidencia** | El proceso de reproducción se guarda en el momento, la página de hallazgos presenta la cadena de explotación paso a paso, cada paso se vincula automáticamente a un paquete de tráfico real (resaltado de sintaxis / búsqueda en el cuerpo / conteo de coincidencias) |
+| **Informes de calidad profesional** | Narrativa generada por IA + maquetación con python-docx en un .docx listo para entregar (portada / índice / numeración de página / tabla de atributos por vulnerabilidad), disponible en chino simplificado / tradicional / inglés |
+| Gestión de informes | Configuración a nivel de organización, plantillas con nombre (emisor / logo / personal / CVSS), generación por tarea, selección de subconjunto de hallazgos a incluir |
+| Gestión avanzada de hallazgos | Enriquecimiento con IA a datos estructurados (CVSS / impacto / corrección / reproducción estructurada), cuatro niveles de severidad, enriquecimiento masivo, extracción retroactiva de hallazgos desde la conversación |
+| Internacionalización en tres idiomas | Todo el sitio en chino simplificado / tradicional / inglés |
+| Gestión de usuarios multiusuario (RBAC) | Matriz de permisos visual, roles personalizados, roles del sistema, alcance a nivel de recurso, auditoría de accesos |
+| Base de conocimiento con búsqueda mejorada | RAG de doble capa (global + por tarea) con pgvector, aporta conocimiento de dominio a los agentes |
+| Actualización en un clic | Comprueba e instala nuevas versiones desde GitHub Releases en la página de configuración del sistema (verificación SHA256 / sustitución atómica / rollback automático en caso de fallo), la actualización no afecta a los datos |
 
-## 技术架构
+## Arquitectura técnica
 
-Go 单体后端（`go:embed` 内嵌 Next.js 前端）+ PostgreSQL。核心是**双图架构**：全局共享的资产图（跨任务的资产真值库）与每任务独立的探索图（目标 / 意图 / 事实 / 漏洞的推进血缘链），两图靠锚点互连。引擎事件驱动——图一变就唤醒规划器派意图，工作者领意图执行并把结果写回，写回再触发下一轮，直到目标被证明。
+Backend monolítico en Go (con el frontend Next.js embebido vía `go:embed`) + PostgreSQL. El núcleo es la **arquitectura de doble grafo**: un grafo de activos compartido globalmente (la fuente de verdad de activos entre tareas) y un grafo de exploración independiente por tarea (la cadena de linaje de objetivos / intenciones / hechos / hallazgos), interconectados mediante anclas. El motor es dirigido por eventos — cuando el grafo cambia, se despierta el planificador para generar intenciones, los workers toman esas intenciones y las ejecutan, y al escribir el resultado se dispara la siguiente ronda, hasta que el objetivo queda demostrado.
 
 ```mermaid
 flowchart TB
-  subgraph FE[前端 Next.js · go:embed 内嵌单二进制]
-    UI[仪表盘 · 任务 · 发现 · 资产 · 流量 · 报告 · 知识库]
+  subgraph FE[Frontend Next.js · embebido vía go:embed en un único binario]
+    UI[Panel · Tareas · Hallazgos · Activos · Tráfico · Informes · Base de conocimiento]
   end
   subgraph SRV[server · Go net/http]
     API[REST /api · JWT · SSE]
-    ENG[engine 事件驱动调度]
+    ENG[engine, orquestación dirigida por eventos]
   end
-  subgraph AG[多智能体编排]
-    PL[planner 规划 · 唯一产意图]
-    WK[worker 执行 ×N]
-    MA[mainagent 人机接口]
+  subgraph AG[Orquestación multiagente]
+    PL[planner, planifica · único generador de intenciones]
+    WK[worker, ejecuta ×N]
+    MA[mainagent, interfaz humano-máquina]
   end
   subgraph DB[PostgreSQL]
-    AGRAPH[资产图 · 全局共享]
-    EGRAPH[探索图 · 每任务独立]
+    AGRAPH[Grafo de activos · compartido globalmente]
+    EGRAPH[Grafo de exploración · independiente por tarea]
   end
-  SUB[MITM 流量录制 · HITL 拦截 · 资产补全 · 报告 · 知识库 RAG]
+  SUB[Grabación de tráfico MITM · intercepción HITL · enriquecimiento de activos · informes · RAG de base de conocimiento]
 
   UI --> API --> ENG --> PL & WK
   API --> MA
@@ -155,47 +155,47 @@ flowchart TB
   WK --> SUB
 ```
 
-## 核心能力
+## Capacidades principales
 
-- 双图架构：全局共享资产图 + 每任务独立探索图，靠锚点互连
-- 多智能体编排：事件驱动引擎，planner 产意图 / N 个 worker 执行 / mainagent 人机接口
-- 证据驱动交付：复现就地落库、发现页利用链分步、每步关联真实流量包
-- 人工级三语报告：AI 叙述 + python-docx 交付级 .docx
-- MITM 流量录制、规则化 HITL 拦截、MCP / Skill 扩展体系、pgvector 知识库
+- Arquitectura de doble grafo: grafo de activos compartido globalmente + grafo de exploración independiente por tarea, interconectados mediante anclas
+- Orquestación multiagente: motor dirigido por eventos, el planner genera intenciones / N workers las ejecutan / el mainagent es la interfaz humano-máquina
+- Entrega basada en evidencia: la reproducción se guarda en el momento, la página de hallazgos presenta la cadena de explotación paso a paso, cada paso se vincula a un paquete de tráfico real
+- Informes en tres idiomas, de calidad profesional: narrativa generada por IA + .docx listo para entregar con python-docx
+- Grabación de tráfico MITM, intercepción HITL basada en reglas, sistema de extensión MCP / Skill, base de conocimiento con pgvector
 
-## 关注公众号
+## Síguenos
 
-更多 AntiFox 的实战复盘、功能解析与版本更新，欢迎关注我们的微信公众号：
+Para más análisis de casos reales, explicaciones de funciones y novedades de versión de AntiFox, sigue nuestra cuenta oficial de WeChat:
 
 <div align="center">
-<img src="screenshots/wechat-qr.jpg" alt="AntiFox 公众号" width="200" />
+<img src="screenshots/wechat-qr.jpg" alt="Cuenta oficial de AntiFox" width="200" />
 <br/>
-<sub>微信扫码关注 · <b>AntiFox</b></sub>
+<sub>Escanea con WeChat para seguirnos · <b>AntiFox</b></sub>
 </div>
 
-## 致谢
+## Agradecimientos
 
-- ARTEX（作者 [@Autumn-27](https://github.com/Autumn-27)）—— 本项目的技术基座。
+- ARTEX (autor [@Autumn-27](https://github.com/Autumn-27)) — la base técnica de este proyecto.
 
-## 许可与免责声明
+## Licencia y exención de responsabilidad
 
-本项目基于 **AGPL-3.0** 协议开源，详见 [LICENSE](LICENSE)。使用、修改与再分发（含以网络服务形式提供）须遵守该协议条款。
+Este proyecto es de código abierto bajo la licencia **AGPL-3.0**; consulta [LICENSE](LICENSE) para más detalles. El uso, la modificación y la redistribución (incluida su provisión como servicio en red) deben cumplir los términos de dicha licencia.
 
-**AntiFox 是一款渗透测试工具，仅可用于你拥有、受你控制或已获得明确书面授权的目标。** 下面的使用准则是法律合规提醒与安全使用指引，**不构成 AGPL-3.0 之外的额外许可限制**——AGPL 授予你运行本软件用于任何目的的自由，而对未授权目标进行测试在绝大多数司法辖区本身即属违法，与本项目条款无关。
+**AntiFox es una herramienta de pruebas de penetración, solo debe usarse contra objetivos que te pertenezcan, que controles, o para los que hayas obtenido una autorización explícita por escrito.** Las siguientes pautas de uso son un recordatorio de cumplimiento legal y una guía de uso seguro, y **no constituyen una restricción de licencia adicional más allá de la AGPL-3.0** — la AGPL te concede la libertad de ejecutar este software para cualquier fin, mientras que realizar pruebas contra objetivos no autorizados es, en la inmensa mayoría de las jurisdicciones, ilegal por sí mismo, independientemente de los términos de este proyecto.
 
-### 允许使用范围
-- 对**你自有或受你控制**的系统、以及已获得**明确授权**的目标进行安全评估与渗透测试；
-- 组织内部的安全检查、开发 / 测试 / 预发布环境的授权测试；
-- 阅读、学习、研究本项目，以及在本地隔离环境中进行技术原理验证；
-- 安全研究、教学与学术用途。
+### Usos permitidos
+- Evaluaciones de seguridad y pruebas de penetración sobre sistemas **de tu propiedad o bajo tu control**, así como sobre objetivos para los que hayas obtenido **autorización explícita**;
+- Revisiones de seguridad internas de una organización, pruebas autorizadas en entornos de desarrollo / pruebas / preproducción;
+- Leer, estudiar e investigar este proyecto, así como verificar principios técnicos en un entorno local aislado;
+- Investigación de seguridad, docencia y uso académico.
 
-### 禁止事项
-- **严禁对任何未获授权的系统、网站或联网服务发起扫描、探测、利用或攻击**；
-- 严禁用于非法入侵、数据窃取、勒索、拒绝服务或任何破坏性、犯罪性活动；
-- 严禁利用本工具从事违反所在国家 / 地区法律法规的行为。
+### Usos prohibidos
+- **Queda terminantemente prohibido escanear, sondear, explotar o atacar cualquier sistema, sitio web o servicio conectado a internet sin autorización**;
+- Queda prohibido su uso para intrusión ilegal, robo de datos, extorsión, denegación de servicio o cualquier actividad destructiva o delictiva;
+- Queda prohibido usar esta herramienta para actividades que infrinjan las leyes y normativas del país o región donde te encuentres.
 
-### 合规责任
-进行任何安全测试前，使用者须自行取得目标的合法授权，并遵守所在国家 / 地区关于网络安全、数据保护与计算机犯罪的全部法律法规。因使用本项目产生的一切法律责任与后果，均由使用者自行承担。
+### Responsabilidad de cumplimiento
+Antes de realizar cualquier prueba de seguridad, el usuario debe obtener por su cuenta la autorización legal del objetivo y cumplir con todas las leyes y normativas de su país o región en materia de ciberseguridad, protección de datos y delitos informáticos. Toda responsabilidad legal y consecuencia derivada del uso de este proyecto recae exclusivamente en el usuario.
 
-### 免责声明
-本项目按"现状（AS IS）"提供，不附带任何明示或默示的担保。作者及贡献者不对使用本工具所导致的任何直接或间接损失、数据丢失、系统损坏或法律纠纷承担责任。下载、安装或使用本项目，即表示你已阅读、理解并同意上述全部条款。
+### Exención de responsabilidad
+Este proyecto se ofrece "tal cual" (AS IS), sin garantía expresa ni implícita de ningún tipo. Los autores y colaboradores no se hacen responsables de ninguna pérdida directa o indirecta, pérdida de datos, daño a sistemas o disputa legal derivada del uso de esta herramienta. Al descargar, instalar o usar este proyecto, declaras haber leído, comprendido y aceptado todos los términos anteriores.
