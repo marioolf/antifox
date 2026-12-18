@@ -127,13 +127,13 @@ func captureRunSession(ctx context.Context, s *agentcore.Session, input string, 
 						// interruption (task paused / worker killed / backend restart),
 						// not a real completion — the intent is re-queued (open) or
 						// stopped, so the session icon reflects that, not this run.
-						sum = "（运行被中断：任务暂停 / 终止 / 重启所致；未完成）"
+						sum = "(Ejecución interrumpida: por pausa de la tarea / terminación / reinicio del backend; sin completar)"
 					case harness.ReasonTimeout, harness.ReasonMaxTurns:
 						// budget hit → settlement ran (facts/assets were written back);
 						// only the trailing text summary is missing, not a failure.
-						sum = "（达运行预算上限，已收尾写回事实；本次无文字总结，终态: " + string(ev.Terminal.Reason) + "）"
+						sum = "(Se alcanzó el límite de presupuesto de ejecución; los hechos ya se guardaron al cierre. Sin resumen de texto esta vez, estado final: " + string(ev.Terminal.Reason) + ")"
 					default:
-						sum = "（无总结，终态: " + string(ev.Terminal.Reason) + "）"
+						sum = "(Sin resumen, estado final: " + string(ev.Terminal.Reason) + ")"
 					}
 				}
 				u := ev.Terminal.Usage // cumulative token usage for this session
