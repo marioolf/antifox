@@ -33,6 +33,7 @@ func complete(ctx context.Context, pg *db.DB, system, user string, maxTokens int
 	cfg := agent.ConfigFrom(p.Format, p.Model, p.BaseURL, p.APIKey, p.Proxy)
 	cfg.RatePerSecond, cfg.RatePerMinute = p.RatePerSecond, p.RatePerMinute
 	cfg.ReasoningEffort = p.ReasoningEffort
+	cfg.SessionHeaderKey = p.SessionHeaderKey
 	prov, err := cfg.NewProvider()
 	if err != nil {
 		return "", err
